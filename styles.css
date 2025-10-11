@@ -1,0 +1,150 @@
+/* Styles for Twitter Video Download Button */
+
+.twitter-video-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+}
+
+.twitter-video-download-btn [role="button"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34.75px;
+  min-height: 34.75px;
+  border-radius: 17.375px;
+  transition: background-color 0.2s ease-in-out;
+  position: relative;
+}
+
+.twitter-video-download-btn [role="button"]:hover {
+  background-color: rgba(29, 155, 240, 0.1) !important;
+}
+
+.twitter-video-download-btn [role="button"]:active {
+  background-color: rgba(29, 155, 240, 0.2) !important;
+}
+
+.twitter-video-download-btn svg {
+  fill: rgb(83, 100, 113);
+  transition: fill 0.2s ease-in-out;
+}
+
+.twitter-video-download-btn [role="button"]:hover svg {
+  fill: rgb(29, 155, 240);
+}
+
+/* Loading state */
+.twitter-video-download-btn.loading [role="button"] {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.twitter-video-download-btn.loading svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Success state */
+.twitter-video-download-btn.success svg {
+  fill: rgb(0, 186, 124);
+}
+
+.twitter-video-download-btn.success [role="button"]:hover {
+  background-color: rgba(0, 186, 124, 0.1) !important;
+}
+
+/* Error state */
+.twitter-video-download-btn.error svg {
+  fill: rgb(244, 33, 46);
+}
+
+.twitter-video-download-btn.error [role="button"]:hover {
+  background-color: rgba(244, 33, 46, 0.1) !important;
+}
+
+/* Dark mode support */
+[data-theme="dark"] .twitter-video-download-btn svg,
+.twitter-video-download-btn svg {
+  fill: rgb(113, 118, 123);
+}
+
+[data-theme="dark"] .twitter-video-download-btn [role="button"]:hover svg {
+  fill: rgb(29, 155, 240);
+}
+
+/* Responsive adjustments */
+@media (max-width: 499px) {
+  .twitter-video-download-btn [role="button"] {
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 16px;
+  }
+
+  .twitter-video-download-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Tooltip styles */
+.twitter-video-download-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  margin-bottom: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.twitter-video-download-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.9);
+}
+
+.twitter-video-download-btn [role="button"]:hover .twitter-video-download-tooltip {
+  opacity: 1;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .twitter-video-download-btn svg {
+    fill: currentColor;
+  }
+
+  .twitter-video-download-btn [role="button"]:hover {
+    outline: 2px solid currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .twitter-video-download-btn [role="button"],
+  .twitter-video-download-btn svg,
+  .twitter-video-download-tooltip {
+    transition: none;
+  }
+
+  .twitter-video-download-btn.loading svg {
+    animation: none;
+  }
+}
